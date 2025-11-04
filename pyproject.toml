@@ -1,0 +1,105 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "store-sentiments"
+version = "2.0.0"
+description = "Advanced sentiment analysis system for retail store reviews"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "TanSin18"},
+]
+keywords = ["sentiment-analysis", "nlp", "web-scraping", "retail", "customer-reviews"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+dependencies = [
+    "selenium>=4.15.0",
+    "webdriver-manager>=4.0.1",
+    "beautifulsoup4>=4.12.0",
+    "requests>=2.31.0",
+    "pandas>=2.1.0",
+    "numpy>=1.24.0",
+    "openpyxl>=3.1.0",
+    "transformers>=4.35.0",
+    "torch>=2.1.0",
+    "textblob>=0.17.1",
+    "vaderSentiment>=3.3.2",
+    "nltk>=3.8.1",
+    "spacy>=3.7.0",
+    "sentence-transformers>=2.2.2",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "wordcloud>=1.9.3",
+    "plotly>=5.18.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pyyaml>=6.0.1",
+    "click>=8.1.7",
+    "rich>=13.7.0",
+    "loguru>=0.7.2",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.3",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "ruff>=0.1.8",
+    "jupyter>=1.0.0",
+    "ipywidgets>=8.1.0",
+]
+
+[project.scripts]
+store-sentiments = "store_sentiments.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TanSin18/Store-Sentiments"
+Repository = "https://github.com/TanSin18/Store-Sentiments"
+Issues = "https://github.com/TanSin18/Store-Sentiments/issues"
+
+[tool.setuptools]
+packages = ["store_sentiments"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "C",  # flake8-comprehensions
+    "B",  # flake8-bugbear
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+    "B008",  # do not perform function calls in argument defaults
+    "C901",  # too complex
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--cov=store_sentiments --cov-report=term-missing --cov-report=html"
